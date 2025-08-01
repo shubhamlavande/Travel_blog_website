@@ -1,0 +1,35 @@
+{% extends 'blog/index.html' %}
+{% block static %} About-Travel blog {% endblock %}
+
+{% load static %}
+{% block content %}
+<div class="container">
+    <div class="row">
+        <img src="{% static 'Imgs/about_img.jpg' %}" class="w-100 h-90 object-fit-cover">
+        <h1 class="text-center mb-4">About Travel Blog</h1>
+
+        <div class="col-md-6">
+            <p>
+                <strong style="color:#333930; font-size: 1.3rem">Travel Blog</strong> is an online platform where
+                travelers share their journeys, experiences, tips, photos, and videos about the places they
+                visit. The aim is to inspire, educate, and help other travelers explore the world.
+            </p>
+            <p>
+                Our platform allows every travel enthusiast to post their own experiences, share stunning photos and
+                videos, and inspire others to step out and see the beauty of the world.
+            </p>
+
+            <p style="color:#895c25;">WHY TRAVEL BLOG CREATIVE?</p>
+
+              <p>  Because there are few feelings in the world for me that surpass the feeling of clearing a treeline and
+                emerging into a travel environment.
+
+                In the high mountains, the air is crisp and clear, the weather threatens to change constantly.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <img src="{% static 'Imgs/world.jpg' %}" class="w-100 h-100">
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'blog/index.html' %}
+{% block static %} Travel Blog-Videos {% endblock %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="row">
+    {% for vdo in video %}
+    {% if vdo.video %}
+    <div class="col-md-6 col-lg-3 my-3 mx-3">
+        <video controls width="100%" class="my-4 rounded shadow">
+            <source src="{{vdo.video.url}}" type="video/mp4">
+            Your browser does not support video
+        </video>
+    </div>
+    {% endif %}
+
+    {% empty %}
+    <h3 class="text-muted text-center"> Not any video yet.</h3>
+
+    {% endfor %}
+</div>
+{% endblock %}

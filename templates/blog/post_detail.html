@@ -1,0 +1,95 @@
+{% extends 'blog/index.html' %}
+{% block static %} Travel Blog-Details {% endblock %}
+
+{% load static %}
+{% block content %}
+
+<div class="card shadow p-4 gradient-bg" style="background: linear-gradient(to right, #48c9b0, #f1948a);">
+    <div class="container d-flex align-items-center justify-content-center flex-column">
+        <h2 class="mb-3">{{post_d.title}}</h2>
+        {% include 'blog/message.html' %}
+        <!--        <img src="{{post_d.images.url}}" height="750rem" width="80%" class="img-fluid rounded mb-3">-->
+
+        {% if post_d.images.all %}
+        <div id="carouselImages" class="carousel slide mb-4" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                {% for image in post_d.images.all %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <img src="{{ image.images.url }}" class="d-block"
+                         style="height: 30rem; width: 40rem; object-fit: cover;">
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- Optional controls for a button -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselImages" data-bs-slide="next">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselImages" data-bs-slide="prev">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        {% endif %}
+        <h5 class="text-muted fw-bold">{{post_d.destination}} - {{post_d.date}}</h5>
+
+        {% if post_d.video %}
+        <video controls width="100%" class="my-4 rounded shadow">
+            <source src="{{ post_d.video.url }}" type="video/mp4">
+            Your browser does not support the video.
+        </video>
+        {% endif %}
+    </div>
+    <p> {{post_d.description}}</p>
+
+    <!--------------------------------------start like form --------------------------------------->
+
+    <form action="{% url 'like_post' post_d.pk %}" method="POST">
+        {% csrf_token %}
+        {% if user in post_d.likes.all %}
+        <button class="btn btn-danger" type="submit">❤️ Unlike {{ post_d.total_likes }}</button>
+        {% else %}
+        <button class="btn btn-outline-danger" type="submit">🤍 Like {{ post_d.total_likes }}</button>
+        {% endif %}
+    </form>
+    <a href="{% url 'blog' %}" class="btn btn-secondary my-3">Back to Blog</a>
+
+    <!-- ------------------------------------start comment form --------------------------------------->
+
+    <section class="">
+
+        <h4>Comments</h4>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-outline-primary">Comment</button>
+        </form>
+
+        <div class="mt-4">
+            {% for comment in comments %}
+            <div class="border p-2 mb-2 rounded bg-white shadow-sm">
+                <strong>{{ comment.user.username }}</strong> <span class="text-muted">{{ comment.date }}</span>
+
+                <p>{{ comment.content | linebreaks }}</p>
+
+                {% if comment.user == request.user or request.user.is_superuser %}
+                <a href="{% url 'delete_comment' comment.id %}"
+                   onclick="return confirm('Are you want to delete comment?')"
+                   class="btn btn-sm btn-outline-danger">Delete</a>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p>No comments yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+
+</div>
+
+{% endblock %}

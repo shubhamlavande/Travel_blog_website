@@ -1,0 +1,95 @@
+{% extends 'blog/index.html' %}
+{% block static %} TravelBlog-postform {% endblock %}
+
+{% load static %}
+{% block content %}
+
+<div class="container mt-5 d-flex align-items-center justify-content-center flex-column">
+    <div class="row align-items-center gradient-bg" style="background: linear-gradient(to right, #af7ac5, #5dade2);
+    color: white">
+        <div class="col-md-12 text-center" ></div>
+        <h2 class="mb-4 mt-4 text-center">Add New Post</h2>
+
+        <form method="POST" action="{% url 'post_blog' %}" class="p-4 rounded shadow-sm" enctype="multipart/form-data">
+          {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Title"
+                        id="title"
+                        name="title"
+                        required
+                        autocomplete="off"
+                />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Destination</label>
+                <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Destination"
+                        id="destination"
+                        name="destination"
+                        required
+                        autocomplete="off"
+                />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Date</label>
+                <input
+                        type="date"
+                        class="form-control"
+                        placeholder="Enter Date"
+                        id="date"
+                        name="date"
+                        required
+                        autocomplete="off"
+                />
+            </div>
+
+            <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea
+                            class="form-control"
+                            placeholder="Description"
+                            rows="3"
+                            id="description"
+                            name="description"
+                            required
+                            autocomplete="off"
+                    ></textarea>
+            </div>
+
+            <div class="mb-3">
+                    <label class="form-label">Upload Photo</label>
+                    <div class="input-group mb-3">
+                        <input type="file" class="form-control" id="images" name="images"
+                               accept="image/*"
+                        multiple required>
+                    </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Upload Video</label>
+                <input type="file"
+                       class="form-control"
+                       id="video"
+                       name="video"
+                       accept="video/*">
+            </div>
+
+            <button type="submit" class="btn btn-warning">
+                    Post
+                </button>
+                <button type="button" class="btn btn-warning ms-3" onclick="Cancelpost()">
+                    Cancel
+                </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

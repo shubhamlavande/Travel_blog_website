@@ -1,0 +1,24 @@
+{% extends 'blog/index.html' %}
+{% block static %}Travel Blog-blogs {% endblock %}
+
+{% load static %}
+{% block content %}
+
+    <div class="row">
+        {% for post in posts %}
+        <div class="col-md-6 col-lg-4 mb-4 mt-3">
+            <div class="card h-100 shadow">
+                <img src="{{ post.images.first.images.url }}" class="card-img-top" height="350rem">
+                <div class="card-body">
+                    <p class="card-text">{{post.user.username}}</p>
+                    <h5 class="card-title">{{post.title}}</h5>
+                    <p class="card-text"><strong>{{post.destination}}</strong> {{post.date}}</p>
+                    <p class="card-text"> {{post.description |truncatewords:20}}</p>
+                    <a href="{% url 'post_detail' post.pk %}" class="btn btn-primary">Read more</a>
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

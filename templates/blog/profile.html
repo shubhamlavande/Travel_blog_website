@@ -1,0 +1,41 @@
+{% extends 'blog/index.html' %}
+{% block static %} Profile-Travel blog {% endblock %}
+
+{% load static %}
+{% block content %}
+
+<div class="container-fluid mt-4">
+    {% include 'blog/message.html' %}
+    <div class="text-center">
+        {% if user_profile %}
+        <img src="{{ user_profile.get_profile_pic_url }}" class="rounded-circle" width="135"
+             height="135">
+        {% else %}
+        <img src="{% static 'Imgs/user_profile.png' %}" class="rounded-circle" width="135"
+             height="135">
+        {% endif %}
+        <h3 class="mt-3">{{user.username}}</h3>
+        <a href="{% url 'edit_profile' %}">Edit Profile Picture</a>
+    </div>
+    <div class="row">
+        {% for post in my_posts %}
+        <div class="col-md-6 col-lg-4 mb-4 mt-3">
+            <div class="card h-100 shadow">
+                <img src="{{ post.images.first.images.url }}" class="card-img-top" height="350rem">
+                <div class="card-body">
+                    <h5 class="card-title">{{post.title}}</h5>
+                    <p class="card-text"><strong>{{post.destination}}</strong> {{post.date}}</p>
+                    <p class="card-text"> {{post.description |truncatewords:20}}</p>
+                    <a href="{% url 'post_detail' post.pk %}" class="btn btn-outline-primary">Read more</a>
+                    <a href="{% url 'delete_post' post.pk %}" class="btn btn-outline-danger ms-3"
+                       onclick="return confirm('Are you want to delete post?')">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <h3 class="text-muted text-center mt-3"> You haven't posted anything yet. </h3>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
